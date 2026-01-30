@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>STARSCLM</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #0f172a;
+    }
+    button {
+      font-size: 18px;
+      padding: 14px 28px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      background: #3b82f6;
+      color: white;
+    }
+    button:hover {
+      background: #2563eb;
+    }
+  </style>
+</head>
+<body>
+
+<button onclick="openIframe()">Open</button>
+
+<script>
+  function openIframe() {
+    const newTab = window.open("about:blank", "_blank");
+    if (!newTab) {
+      alert("Popup blocked! Please allow popups.");
+      return;
+    }
+
+    newTab.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <title>EdPuzzle</title>
+        <style>
+          html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+          }
+          iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+          }
+        </style>
+      </head>
+      <body>
+        <iframe src="https://joinpd.ctx.cd"></iframe>
+      </body>
+      </html>
+    `);
+    newTab.document.close();
+  }
+</script>
+
+</body>
+</html>
